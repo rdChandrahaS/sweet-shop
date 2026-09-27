@@ -27,9 +27,9 @@ public class FoodService {
     private final FoodOutboxRepository outboxRepository;
 
     @Transactional(readOnly = true)
-    @Cacheable(value = "foods")
+    //@Cacheable(value = "foods")
     public List<FoodResponse> getFoods() {
-        return foodRepository.findAllByActiveTrueOrderByFoodNameAsc()
+        return foodRepository.findAll()
                 .stream()
                 .map(this::toResponse)
                 .toList();
