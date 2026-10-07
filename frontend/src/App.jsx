@@ -265,9 +265,19 @@ function HeroFood({food}) {
 
 function CartDrawer({cart,subtotal,delivery,changeQty,onClose,onCheckout}) {
   const [checkout, setCheckout] = useState(false);
+  
   const [customer, setCustomer] = useState({name:"",email:"",phoneNo:"",paymentMode:"COD"});
   const [submitting, setSubmitting] = useState(false);
-  const submit = async e => { e.preventDefault(); setSubmitting(true); try { await onCheckout(customer); } finally { setSubmitting(false); } };
+  const submit = async e => {
+  e.preventDefault();
+  console.log("CHECKOUT CUSTOMER:", customer);
+  setSubmitting(true);
+  try {
+    await onCheckout(customer);
+  } finally {
+    setSubmitting(false);
+  }
+};
   return <motion.div className="overlay" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onClick={onClose}>
     <motion.aside className="drawer" initial={{x:"100%"}} animate={{x:0}} exit={{x:"100%"}} transition={{type:"spring",stiffness:280,damping:28}} onClick={e=>e.stopPropagation()}>
       <div className="drawer-head"><div><span className="eyebrow">YOUR BAG</span><h2>{checkout ? "Checkout" : "Shopping cart"}</h2></div><button className="icon-btn" onClick={onClose}><X/></button></div>

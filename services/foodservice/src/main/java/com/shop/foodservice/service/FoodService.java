@@ -1,6 +1,7 @@
 package com.shop.foodservice.service;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
@@ -30,9 +31,9 @@ public class FoodService {
     //@Cacheable(value = "foods")
     public List<FoodResponse> getFoods() {
         return foodRepository.findAll()
-                .stream()
-                .map(this::toResponse)
-                .toList();
+            .stream()
+            .map(this::toResponse)
+            .collect(Collectors.toList());
     }
 
     @Transactional(readOnly = true)

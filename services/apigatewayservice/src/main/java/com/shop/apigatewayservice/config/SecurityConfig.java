@@ -40,6 +40,7 @@ public class SecurityConfig {
             .csrf(ServerHttpSecurity.CsrfSpec::disable)
             .cors(cors -> {})
             .authorizeExchange(exchange -> exchange
+				.pathMatchers(HttpMethod.OPTIONS, "/**").permitAll()
 				.pathMatchers("/auth/register", "/auth/login").permitAll()
 
 				.pathMatchers(HttpMethod.GET, "/foods", "/foods/**").permitAll()
